@@ -31,15 +31,10 @@ Los cuadernos están preparados para **Google Colab**. Para ejecutarlos en local
 pip install pandas numpy requests scikit-learn xgboost matplotlib seaborn statsmodels
 ```
 
-Python 3.12. El cuaderno de descarga de energía usa `requests` sobre la API pública de REData; no requiere ningún token.
+Python 3.12. El cuaderno de descarga de energía usa `requests` sobre la API pública de REData, por lo que no es necesario ningún token.
 
 ## Reproducción
 
-1. `DESCARGA_INDICES_CLIMATICOS.ipynb` y `DESCARGA_ENERGIA.ipynb` → generan las series de índices y de factor de carga.
+1. `DESCARGA_INDICES_CLIMATICOS.ipynb` y `DESCARGA_ENERGIA.ipynb` para generar las series de índices y de factor de carga.
 2. `MIX.ipynb` → EDA e ingeniería de características → produce `df_XGBoost.csv`.
 3. `Modelo_Evolucion_r2.ipynb` → entrena y evalúa los modelos sobre el conjunto de test (año 2025).
-
-## Nota
-
-Durante el desarrollo, Red Eléctrica renombró el recurso de potencia instalada de su API
-(`potencia-instalada` → `potencia-instalada-generacion`); el cuaderno de descarga está actualizado al recurso vigente.
